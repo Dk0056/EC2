@@ -1,0 +1,84 @@
+Case Study to Setup EC2 Instance
+Amazon Web Services — Elastic Compute Cloud
+
+Title Case Study to Setup EC2 Instance
+Subject Cloud Computing (410247)
+Platform Amazon Web Services (AWS)
+Objective Launch and configure a virtual server using Amazon EC2
+
+1. Theory
+Amazon EC2 (Elastic Compute Cloud) is a core IaaS (Infrastructure as a Service) offering by AWS that provides
+resizable, on-demand virtual computing capacity in the cloud. It eliminates the need to invest in physical
+hardware, enabling developers and organizations to scale applications with minimal overhead.
+Key Concepts:
+• Instance: A virtual server in AWS Cloud. Each instance runs an operating system and applications,
+analogous to a physical server.
+• AMI (Amazon Machine Image): A pre-configured template containing the OS, application server, and
+software stack used to launch EC2 instances.
+• Instance Type: Defines the hardware profile — CPU, RAM, storage, and networking capacity. Example:
+t2.micro (1 vCPU, 1 GB RAM) is free-tier eligible.
+• VPC (Virtual Private Cloud): An isolated virtual network where EC2 instances are deployed. Provides
+network segmentation, subnets, and security controls.
+• Security Group: Acts as a virtual firewall, controlling inbound and outbound traffic to the instance using
+rules based on protocol, port, and IP range.
+• Key Pair: An RSA/ED25519 public-private key pair used to authenticate SSH access to Linux instances.
+AWS stores the public key; user retains the private key (.pem file).
+• Elastic IP: A static, publicly routable IPv4 address that can be associated with an EC2 instance for
+persistent connectivity even after instance stop/start.
+• EBS (Elastic Block Store): Persistent block-level storage volumes attached to EC2 instances. Data
+persists independently of instance lifecycle.
+EC2 Pricing Models:
+• On-Demand — Pay per second/hour with no commitment. Best for unpredictable workloads.
+• Reserved Instances — 1 or 3 year commitment. Up to 72% discount over On-Demand.
+• Spot Instances — Bid for unused AWS capacity. Up to 90% cheaper; can be interrupted.
+• Free Tier — t2.micro / t3.micro (750 hrs/month) free for 12 months for new accounts.
+
+2. Steps to Launch an EC2 Instance
+The following procedure launches a Linux-based virtual server using the AWS Management Console. A free-tier
+AWS account is assumed.
+
+1 Access the AWS Management Console
+Open https://aws.amazon.com and sign in. From the top navigation bar, select the target AWS Region (e.g.,
+us-east-1 — N. Virginia). Navigate to Services → Compute → EC2.
+2 Open EC2 Dashboard
+On the EC2 Dashboard, click the orange 'Launch Instance' button to start the instance creation wizard.
+3 Name the Instance
+Under 'Name and tags', enter a descriptive name for the instance (e.g., MyWebServer). Tags help identify and
+manage resources in large deployments.
+4 Choose an AMI
+Select an Amazon Machine Image. For beginners: choose 'Amazon Linux 2023 AMI' or 'Ubuntu Server 22.04
+LTS' — both are free-tier eligible and widely supported.
+5 Select Instance Type
+Choose t2.micro (1 vCPU, 1 GB RAM) — eligible under the AWS Free Tier for 12 months. For production,
+select based on workload CPU and memory requirements.
+6 Configure Key Pair
+Under 'Key pair (login)', click 'Create new key pair'. Enter a name, choose RSA + .pem format, and download.
+Store this .pem file securely — it cannot be downloaded again.
+7 Configure Network Settings
+Select the default VPC and a public subnet. Enable 'Auto-assign public IP'. Under firewall (Security Groups),
+allow SSH (port 22) from your IP, and HTTP (port 80) if hosting a web server.
+8 Configure Storage (EBS)
+Default is 8 GB gp3 (General Purpose SSD) — sufficient for basic use. Increase volume size if the application
+requires more disk space. Ensure 'Delete on termination' is set.
+9 Review and Launch
+Review all configurations in the Summary panel on the right. Click 'Launch Instance'. AWS will take 1–2
+minutes to initialize the instance.
+10 Connect to the Instance
+Go to EC2 → Instances, select the running instance, and click 'Connect'. Use EC2 Instance Connect
+(browser-based) or SSH via terminal: ssh -i your-key.pem ec2-user@<Public-IP>
+
+3. Observations
+• EC2 instance reached 'running' state within approximately 60–90 seconds of launch.
+• A public IPv4 address was auto-assigned, enabling internet connectivity.
+• SSH connection was successfully established using the downloaded .pem key pair.
+• Security Group rules effectively restricted access — only allowed ports (22, 80) responded.
+• The AMI provided a pre-configured OS environment, eliminating manual OS installation.
+• Instance state (stop/start) did not affect EBS volume data — storage persisted.
+
+4. Conclusion
+This case study demonstrated the end-to-end process of provisioning a virtual server on AWS using the EC2
+service. EC2 abstracts physical infrastructure, offering on-demand compute resources with full control over
+networking, security, and storage. The instance was successfully launched, configured with appropriate security
+group rules, and accessed via SSH — validating the foundational cloud computing concept of Infrastructure as a
+Service (IaaS). EC2's flexibility in instance types, AMI selection, and pricing models makes it a critical building
+block for scalable cloud-native applications.	
